@@ -1,6 +1,45 @@
 <head>
   <meta charset="UTF-8" />
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://larouenterprises.com/#founder",
+      "name": "Wesley LaRou Davis",
+      "alternateName": ["Wesley Davis", "WesTheCEO"],
+      "url": "https://larouenterprises.com/",
+      "jobTitle": "Founder and CEO",
+      "worksFor": {
+        "@id": "https://larouenterprises.com/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://larouenterprises.com/#organization",
+      "name": "LaRou Enterprises LLC",
+      "url": "https://larouenterprises.com/",
+      "foundingDate": "2025",
+      "founder": {
+        "@id": "https://larouenterprises.com/#founder"
+      },
+      "subOrganization": {
+        "@type": "Organization",
+        "@id": "https://fundpix.app/#organization",
+        "name": "FundPix",
+        "url": "https://fundpix.app/",
+        "description": "Financial education and capital readiness platform.",
+        "founder": {
+          "@id": "https://larouenterprises.com/#founder"
+        }
+      }
+    }
+  ]
+}
+</script>
+
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1.0"
