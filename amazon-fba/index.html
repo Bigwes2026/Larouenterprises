@@ -30,9 +30,9 @@
       --text:#f7f4ef;
       --muted:#bfb8ae;
       --line:rgba(255,255,255,.08);
-      --orange:#ff8a3d;
-      --orange2:#ff5c1b;
-      --amber:#ffd36b;
+      --orange:#1f8f5a;
+      --orange2:#0f5f3b;
+      --amber:#7dffb2;
       --white:#fff8ef;
       --shadow:0 18px 55px rgba(0,0,0,.35);
       --radius:28px;
@@ -46,21 +46,21 @@
       margin:0;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color:var(--text);
-      background:linear-gradient(180deg,#050505 0%, #0b0908 40%, #050505 100%);
+      background:linear-gradient(180deg,#040806 0%, #07110c 40%, #040806 100%);
       overflow-x:hidden;
     }
     canvas.bgfx{position:fixed; inset:0; width:100%; height:100%; z-index:-2; opacity:.9}
     body::before{
       content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
       background:
-        radial-gradient(circle at 15% 15%, rgba(255,138,61,.10), transparent 18%),
-        radial-gradient(circle at 85% 30%, rgba(255,211,107,.10), transparent 20%),
+        radial-gradient(circle at 15% 15%, rgba(31,143,90,.10), transparent 18%),
+        radial-gradient(circle at 85% 30%, rgba(125,255,178,.10), transparent 20%),
         linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
       background-size:auto,auto,34px 34px,34px 34px;
       mask-image:linear-gradient(180deg, rgba(0,0,0,.95), rgba(0,0,0,.45));
     }
-    .progress{position:fixed; top:0; left:0; height:4px; width:0; z-index:90; background:linear-gradient(90deg,var(--orange),var(--amber)); box-shadow:0 0 22px rgba(255,138,61,.6)}
+    .progress{position:fixed; top:0; left:0; height:4px; width:0; z-index:90; background:linear-gradient(90deg,var(--orange),var(--amber)); box-shadow:0 0 22px rgba(31,143,90,.6)}
 
     .wrap{max-width:1180px; margin:0 auto; padding:0 18px}
     .topbar{
@@ -103,7 +103,7 @@
     .offer-card{padding:22px; position:relative; overflow:hidden}
     .offer-card::before{
       content:""; position:absolute; inset:auto -30% -40% auto; width:200px; height:200px; border-radius:50%;
-      background:radial-gradient(circle, rgba(255,138,61,.22), transparent 70%);
+      background:radial-gradient(circle, rgba(31,143,90,.22), transparent 70%);
       filter:blur(12px);
       animation:floatGlow 8s ease-in-out infinite;
     }
@@ -125,14 +125,14 @@
       width:100%; min-height:66px;
       padding:12px 14px 12px 18px;
       border-radius:999px;
-      text-decoration:none; color:#140702;
+      text-decoration:none; color:#03150c;
       font-weight:1000; letter-spacing:.08em; text-transform:uppercase; font-size:.82rem;
       background:linear-gradient(135deg, var(--btnA), var(--btnB) 58%, var(--amber));
-      box-shadow:0 12px 28px rgba(255,92,27,.22), inset 0 1px 0 rgba(255,255,255,.4);
+      box-shadow:0 12px 28px rgba(15,95,59,.22), inset 0 1px 0 rgba(255,255,255,.4);
       overflow:hidden; isolation:isolate;
       transition:transform .2s ease, box-shadow .25s ease;
     }
-    .action-btn:hover{transform:translateY(-2px) scale(1.01); box-shadow:0 18px 38px rgba(255,92,27,.34), inset 0 1px 0 rgba(255,255,255,.48)}
+    .action-btn:hover{transform:translateY(-2px) scale(1.01); box-shadow:0 18px 38px rgba(15,95,59,.34), inset 0 1px 0 rgba(255,255,255,.48)}
     .action-btn::before{
       content:""; position:absolute; inset:0; z-index:-2;
       background:linear-gradient(120deg, rgba(255,255,255,.12), transparent 35%, rgba(255,255,255,.18) 48%, transparent 63%);
@@ -150,7 +150,7 @@
       background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.34); overflow:hidden;
       display:grid; place-items:center; backdrop-filter:blur(8px);
     }
-    .btn-visual svg{width:24px; height:24px; stroke:#1a0903; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; z-index:2}
+    .btn-visual svg{width:24px; height:24px; stroke:#062116; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; z-index:2}
     .btn-visual .orb,
     .btn-visual .ring,
     .btn-visual .spark{position:absolute; border-radius:50%}
@@ -384,12 +384,12 @@
       ctx.translate(x,y);
       ctx.scale(scale,scale);
       ctx.rotate(Math.sin(t*.6)*0.04);
-      ctx.strokeStyle='rgba(255,214,160,.45)';
+      ctx.strokeStyle='rgba(170,255,214,.38)';
       ctx.lineWidth=2;
       ctx.strokeRect(-80,-52,160,104);
       ctx.beginPath(); ctx.moveTo(-80,-10); ctx.lineTo(80,-10); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(0,-52); ctx.lineTo(0,52); ctx.stroke();
-      ctx.strokeStyle='rgba(255,138,61,.82)';
+      ctx.strokeStyle='rgba(31,143,90,.82)';
       ctx.strokeRect(-26,-18,52,36);
       ctx.restore();
     }
@@ -401,9 +401,9 @@
       ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke();
       for(let i=0;i<8;i++){
         const x=((i*180 + (t*90))%(w+220))-110;
-        ctx.fillStyle='rgba(255,138,61,.18)';
+        ctx.fillStyle='rgba(31,143,90,.18)';
         ctx.fillRect(x,y-46,84,58);
-        ctx.strokeStyle='rgba(255,214,160,.38)';
+        ctx.strokeStyle='rgba(170,255,214,.28)';
         ctx.strokeRect(x,y-46,84,58);
       }
     }
@@ -414,14 +414,14 @@
       for(let i=0;i<pts.length;i++){
         const [x1,y1]=pts[i];
         const [x2,y2]=pts[(i+1)%pts.length];
-        ctx.strokeStyle='rgba(255,214,160,.2)';
+        ctx.strokeStyle='rgba(170,255,214,.16)';
         ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
       }
       pts.forEach(([x,y],i)=>{
         const rr=10 + Math.sin(t*2+i)*2;
-        ctx.fillStyle='rgba(255,138,61,.18)';
+        ctx.fillStyle='rgba(31,143,90,.18)';
         ctx.beginPath(); ctx.arc(x,y,rr*1.8,0,Math.PI*2); ctx.fill();
-        ctx.strokeStyle='rgba(255,214,160,.5)';
+        ctx.strokeStyle='rgba(170,255,214,.42)';
         ctx.beginPath(); ctx.arc(x,y,rr,0,Math.PI*2); ctx.stroke();
       });
     }
@@ -432,12 +432,12 @@
       const gap = Math.min(100, w*.11);
       for(let i=0;i<6;i++){
         const bh = 50 + ((Math.sin(t*1.8 + i*.7)+1)/2)*140;
-        ctx.fillStyle=`rgba(255,${110+i*12},${40+i*5},0.18)`;
+        ctx.fillStyle=`rgba(${20+i*10},${110+i*18},${70+i*10},0.18)`;
         ctx.fillRect(left+i*gap, baseY-bh, 52, bh);
-        ctx.strokeStyle='rgba(255,214,160,.32)';
+        ctx.strokeStyle='rgba(170,255,214,.26)';
         ctx.strokeRect(left+i*gap, baseY-bh, 52, bh);
       }
-      ctx.strokeStyle='rgba(255,214,160,.7)'; ctx.lineWidth=2.4; ctx.beginPath();
+      ctx.strokeStyle='rgba(170,255,214,.60)'; ctx.lineWidth=2.4; ctx.beginPath();
       for(let i=0;i<6;i++){
         const x = left+i*gap+26;
         const y = h*.36 + Math.sin(t*1.1 + i*.45)*32 + i*8;
